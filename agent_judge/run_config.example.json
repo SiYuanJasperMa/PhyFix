@@ -1,0 +1,41 @@
+{
+  "protocol_version": "physfix_agent_sop_v0.1",
+  "status": "proposed_for_human_calibration_not_validated",
+  "primary_cases": 268,
+  "arms": ["h3_pe", "h3_po", "h3_sf", "omni_pe", "omni_po", "omni_sf"],
+  "reference_eligible_cases_secondary_only": 90,
+  "model": {
+    "requested_model": null,
+    "provider": null,
+    "immutable_snapshot_if_available": null,
+    "reasoning_effort": null,
+    "capture_provider_returned_model_and_request_ids": true,
+    "allow_automatic_model_fallback": false
+  },
+  "isolation": {
+    "fresh_context_per_source_audit": true,
+    "fresh_context_per_output_job": true,
+    "private_mapping_visible_to_worker": false,
+    "generator_identity_visible_to_worker": false,
+    "prior_scores_visible_to_worker": false,
+    "clean_reference_visible_to_primary_worker": false,
+    "arbitrary_shell_or_network_visible_to_worker": false
+  },
+  "observations": {
+    "overview_frames_per_clip": 16,
+    "native_frames_per_zoom_page": 16,
+    "initial_zoom_pages_per_clip": 2,
+    "standard_max_zoom_pages_per_clip": 8,
+    "escalated_max_zoom_pages_per_clip": 16,
+    "escalation": "small/fast object, suspected occlusion, contact order, negative/continuous claim, or explicit unresolved question",
+    "full_native_interval_required_for_continuous_absence_claim": true,
+    "budget_exhaustion": "retain known positives; unknown for unresolved questions",
+    "budgets_are_project_proposals_not_literature_standards": true
+  },
+  "workers": {"cpu_evidence": 2, "initial_model_api": 2, "proposed_model_api_after_rate_limit_check": 4, "gpu_required_for_frame_tools": false},
+  "retries": {"infrastructure": 2, "schema_repair": 1, "retry_until_preferred_verdict": false},
+  "validation_proposal": {"external_calibration_source_groups": 12, "held_out_source_groups": 32, "outputs_per_group": 2, "independent_humans_per_output": 2, "acceptance_thresholds": "pre-register after calibration, before held-out validation"},
+  "production_audit_proposal": {"independent_output_fraction": 0.2, "repeatability_output_fraction": 0.1, "selection_seed": 20261207},
+  "resume": "verified terminal record with matching full fingerprint only",
+  "no_full_run_started_by_this_package": true
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1",
+  "case_id": "C003",
+  "source_sha256": "6718fc6d42a5142df32162ea1663cd3b84f6b2c9a1362f7dc96a26b90a2102a3",
+  "original_annotation_sha256": "f78aec1a18509c48327b2445d4e83edd4312894e9a32bdf2725d91ea119566ac",
+  "source_group": "AgibotWorld-original-observations/914e0186a8132f64e1c0e0c01beb8819e045db47a509bf8244dc680f7f526aaf",
+  "criteria": [
+    {
+      "criterion_id": "I1",
+      "domain": "appearance_identity",
+      "source_validity": "confirmed_observable",
+      "target": "Retain the mug's neutral source appearance across the central interval and the later sequence; ordinary viewpoint/lighting variation is allowed.",
+      "source_evidence_ids": [
+        "C003_source_overview",
+        "C003_source_colour_onset_1"
+      ],
+      "native_required": true,
+      "allowed_alternatives": "Normal viewpoint/lighting variation; retain mug and handling.",
+      "anchors": {
+        "resolved": "Glitch removed in the declared inspection scope with mug/event retained.",
+        "materially_improved": "Clearly smaller/shorter residual glitch.",
+        "no_meaningful_change": "Comparable magenta interval remains.",
+        "worse": "Larger or prolonged identity inconsistency.",
+        "unassessable": "Observation or source claim insufficient."
+      }
+    }
+  ],
+  "required_event": "Mug identity/presence and the tray/robot handling episode; deleting the mug, freezing the video or repainting the whole scene cannot satisfy the repair.",
+  "exposure_notes": "FORMAT EXAMPLE mapped from frozen development source audit, not the original historical freeze record. Current chat has prior exposure. Do not present as an independently frozen formal contract."
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "original_annotation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_group": {
+      "type": "string"
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion_id": {
+            "type": "string"
+          },
+          "domain": {
+            "enum": [
+              "visible_physics",
+              "task_conformance",
+              "appearance_identity"
+            ]
+          },
+          "source_validity": {
+            "enum": [
+              "confirmed_observable",
+              "supported_task_requirement",
+              "unverified",
+              "contradicted"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "source_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "native_required": {
+            "type": "boolean"
+          },
+          "allowed_alternatives": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "object",
+            "properties": {
+              "resolved": {
+                "type": "string"
+              },
+              "materially_improved": {
+                "type": "string"
+              },
+              "no_meaningful_change": {
+                "type": "string"
+              },
+              "worse": {
+                "type": "string"
+              },
+              "unassessable": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "resolved",
+              "materially_improved",
+              "no_meaningful_change",
+              "worse",
+              "unassessable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "criterion_id",
+          "domain",
+          "source_validity",
+          "target",
+          "source_evidence_ids",
+          "native_required",
+          "allowed_alternatives",
+          "anchors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "required_event": {
+      "type": "string"
+    },
+    "exposure_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "source_sha256",
+    "original_annotation_sha256",
+    "source_group",
+    "criteria",
+    "required_event",
+    "exposure_notes"
+  ],
+  "additionalProperties": false
+}

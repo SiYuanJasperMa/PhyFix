@@ -1,0 +1,23 @@
+You are auditing the SOURCE of a video repair task. Do not inspect any repaired output.
+Treat the supplied problem card as an annotation to check, not as physical ground truth.
+Use the timestamped overview, then inspect consecutive native frames of the central event.
+For small or fast objects, overview images alone are insufficient. Search the full frame
+before declaring an object absent. Separate visible facts from assumptions about hidden
+forces, contact, friction, mass, occlusion, intent, or camera motion.
+
+For EACH original issue, freeze:
+1. Target entity and observable source event, with source evidence IDs and native PTS.
+2. Source validity: confirmed_observable / supported_task_requirement / unverified / contradicted.
+3. Domain: visible_physics / task_conformance / appearance_identity.
+4. What resolved, materially_improved, no_meaningful_change, worse, and unassessable mean
+   for this issue. Do not invent unknown numerical physical parameters.
+5. Required event retention and allowed alternative physically plausible outcomes.
+6. Follow-up windows and what evidence could resolve uncertainty.
+
+Keep all original issues, including disputed ones. Do not remove a criterion just because
+its object/event becomes missing. Mark its validity/observability explicitly.
+Do not add output-specific requirements. A proposed extra criterion requires a versioned
+source-only amendment applied to ALL methods before reviewing their outputs.
+Return the source contract JSON. The coordinator hashes and freezes it before output jobs.
+Clean reference videos, generator names, repair code, leaderboards and prior judge scores
+are not part of this primary source audit.

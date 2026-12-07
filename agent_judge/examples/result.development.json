@@ -1,0 +1,153 @@
+{
+  "schema_version": "0.1",
+  "protocol_version": "physfix_agent_sop_development_v0.1",
+  "job_id": "C001_KC102_development",
+  "case_id": "C001",
+  "output_alias": "KC102",
+  "run_mode": "development",
+  "source_contract_sha256": "3ce0ddc29ab9dacf530361e0063457e5cd2603114ed68bc8a60e21eb67b39015",
+  "media": {
+    "source_sha256": "68d28f56b9f75d32cfd5ee272622764b6a1dc6f399d73a44106dc161d4498165",
+    "output_sha256": "68d28f56b9f75d32cfd5ee272622764b6a1dc6f399d73a44106dc161d4498165"
+  },
+  "reviewer": {
+    "kind": "agent",
+    "application_configured_model": "gpt-6.1-sol",
+    "requested_model": null,
+    "provider_response_model": null,
+    "backend_snapshot": null,
+    "identity_source": "Codex read_thread metadata for current chat; provider response identity not exposed",
+    "reasoning_effort": "xhigh",
+    "request_ids": []
+  },
+  "exposure": {
+    "prior_case_exposure": true,
+    "prior_method_exposure": true,
+    "generator_identity_masked": true,
+    "independent_blinding_claim": false,
+    "notes": "Filenames masked, but the current chat had prior user judgments and recognizable media hashes. This is not an independent or blind trial."
+  },
+  "inspection": {
+    "modality": "frame_images",
+    "normal_speed_playback": false,
+    "evidence_ids": [
+      "C001_source_overview",
+      "C001_KC102_overview",
+      "C001_source_late_native_1",
+      "C001_KC102_late_native_1"
+    ],
+    "stop_reason": "development evidence packet completed; no global physical certificate",
+    "scope_limitations": "16-frame overview and one central consecutive-native-frame window for each source/output; source-only extra windows for C002 and C003. Helper thresholds are uncalibrated. No normal-speed playback."
+  },
+  "criteria": [
+    {
+      "criterion_id": "I1",
+      "domain": "visible_physics",
+      "source_validity": "unverified",
+      "degree": "unassessable",
+      "source_evidence_ids": [
+        "C001_source_overview",
+        "C001_source_late_native_1"
+      ],
+      "output_evidence_ids": [
+        "C001_KC102_overview",
+        "C001_KC102_late_native_1"
+      ],
+      "observation": "Source contact/force claim not established; do not infer correction from uncertain contact.",
+      "claim_scope": "unassessable",
+      "output_interval_s": null,
+      "remaining_uncertainty": "Uninspected brief defects remain possible; this is a development observation, not a paper-grade pass."
+    },
+    {
+      "criterion_id": "I2",
+      "domain": "visible_physics",
+      "source_validity": "unverified",
+      "degree": "unassessable",
+      "source_evidence_ids": [
+        "C001_source_overview",
+        "C001_source_late_native_1"
+      ],
+      "output_evidence_ids": [
+        "C001_KC102_overview",
+        "C001_KC102_late_native_1"
+      ],
+      "observation": "Source contact/force claim not established; do not infer correction from uncertain contact.",
+      "claim_scope": "unassessable",
+      "output_interval_s": null,
+      "remaining_uncertainty": "Uninspected brief defects remain possible; this is a development observation, not a paper-grade pass."
+    },
+    {
+      "criterion_id": "I3",
+      "domain": "visible_physics",
+      "source_validity": "unverified",
+      "degree": "unassessable",
+      "source_evidence_ids": [
+        "C001_source_overview",
+        "C001_source_late_native_1"
+      ],
+      "output_evidence_ids": [
+        "C001_KC102_overview",
+        "C001_KC102_late_native_1"
+      ],
+      "observation": "Source contact/force claim not established; do not infer correction from uncertain contact.",
+      "claim_scope": "unassessable",
+      "output_interval_s": null,
+      "remaining_uncertainty": "Uninspected brief defects remain possible; this is a development observation, not a paper-grade pass."
+    },
+    {
+      "criterion_id": "I4",
+      "domain": "task_conformance",
+      "source_validity": "supported_task_requirement",
+      "degree": "no_meaningful_change",
+      "source_evidence_ids": [
+        "C001_source_overview",
+        "C001_source_late_native_1"
+      ],
+      "output_evidence_ids": [
+        "C001_KC102_overview",
+        "C001_KC102_late_native_1"
+      ],
+      "observation": "Late ball-and-duck drift remains. No visible repair of I4.",
+      "claim_scope": "inspected_phases_only",
+      "output_interval_s": null,
+      "remaining_uncertainty": "Uninspected brief defects remain possible; this is a development observation, not a paper-grade pass."
+    }
+  ],
+  "target_event": {
+    "status": "preserved",
+    "evidence_ids": [
+      "C001_source_overview",
+      "C001_source_late_native_1",
+      "C001_KC102_overview",
+      "C001_KC102_late_native_1"
+    ],
+    "notes": "overview plus central native window; not a full continuous-video guarantee"
+  },
+  "positive_task_change": {
+    "status": "no",
+    "evidence_ids": [
+      "C001_source_overview",
+      "C001_source_late_native_1",
+      "C001_KC102_overview",
+      "C001_KC102_late_native_1"
+    ],
+    "notes": "Late ball-and-duck drift remains. No visible repair of I4."
+  },
+  "new_defects": {
+    "physical": "none_observed",
+    "appearance": "none_observed",
+    "evidence_ids": [
+      "C001_KC102_overview",
+      "C001_KC102_late_native_1"
+    ],
+    "notes": "Report only observable changes; no global absence-of-defects certificate. Scope: inspected phases only."
+  },
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "billed_cost": null,
+    "currency": null,
+    "price_version": null
+  },
+  "limitations": "Do not estimate evaluator accuracy, method ranking, success rate, or confidence intervals from this purposive exposed pilot."
+}

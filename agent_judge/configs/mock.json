@@ -1,0 +1,14 @@
+{
+  "name": "mock",
+  "backend": "mock",
+  "model": "mock-reviewer",
+  "reasoning_effort": null,
+  "run_mode": "development",
+  "exposure": {
+    "prior_case_exposure": true,
+    "prior_method_exposure": true,
+    "generator_identity_masked": true,
+    "independent_blinding_claim": false,
+    "notes": "Mock backend for pipeline tests; not a real review."
+  }
+}

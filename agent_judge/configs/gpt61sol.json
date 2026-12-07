@@ -1,0 +1,12 @@
+{
+  "name": "gpt61sol",
+  "backend": "gpt_responses",
+  "base_url": "http://127.0.0.1:9799/v1",
+  "model": "GPT-6.1-Sol",
+  "reasoning_effort": "xhigh",
+  "max_output_tokens": 12000,
+  "timeout_seconds": 1200,
+  "api_key_env": "PIXELWORLD_MUX_KEY",
+  "run_mode": "development",
+  "backend_snapshot": null
+}

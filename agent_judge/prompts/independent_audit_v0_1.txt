@@ -1,0 +1,8 @@
+Independently evaluate the assigned anonymous source/output pair using the frozen source
+contract and the same output-review protocol. Do not read the first evaluator's verdict,
+its rationale, tool windows, method name, or leaderboard before freezing your own result.
+Request your own evidence under the same observation ceilings. The coordinator later
+compares your original record with the primary record. Human adjudication is a third,
+separately stored record and never overwrites either original judgment.
+Explicitly check both false positive repair claims and unjustified rejection of genuine
+partial improvement. Agreement alone is not evidence of truth.

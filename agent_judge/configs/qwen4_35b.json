@@ -1,0 +1,20 @@
+{
+  "name": "qwen4-35b",
+  "backend": "qwen_chat",
+  "base_url": "http://GPU_HOST:8000/v1",
+  "model": "qwen4-35b",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 8192,
+  "seed": 20261207,
+  "reasoning_effort": "low",
+  "extra_body": {
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "timeout_seconds": 1200,
+  "api_key_env": "QWEN_API_KEY",
+  "run_mode": "formal",
+  "backend_snapshot": "Qwen/Qwen4-35B-A3B@849378c8db0d4537b7c6731738147378729d8920"
+}
