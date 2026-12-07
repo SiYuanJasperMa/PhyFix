@@ -7,6 +7,7 @@ Canonical repository for **PhysFix / PhysFixBench**: physics-error video repair 
 - **HF dataset (media + annotations):** https://huggingface.co/datasets/HuggingFriends/PhysFixBench
 - **Live dashboard:** https://huggingfriends-pixelworld-dashboard.static.hf.space/physfix.html
 - **Synthetic sample construction notes:** [docs/synthetic_samples.md](docs/synthetic_samples.md)
+- **Sample distribution and synthetic v0.1 records:** [docs/sample_distribution_v0_1.md](docs/sample_distribution_v0_1.md)
 - **Agent judge (GPT-6.1-Sol + Qwen4-35B-A3B):** [agent_judge/](agent_judge/)
 - **Legacy README:** [docs/legacy_readme.md](docs/legacy_readme.md)
 
