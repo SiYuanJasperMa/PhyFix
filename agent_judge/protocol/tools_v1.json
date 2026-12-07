@@ -1,0 +1,266 @@
+{
+  "protocol_version": "physfix_agentic_v1.0",
+  "status": "specification_pending_runner_acceptance",
+  "tools": [
+    {
+      "name": "observe_clip",
+      "description": "Read consecutive native frames from source or candidate. Page numbers are 1-indexed within the requested interval. Return at most 2 pages, each with at most 16 native frames; optional ROI uses native pixel coordinates. The coordinator enforces bounds, budget and delivery provenance.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip",
+          "start_s",
+          "end_s",
+          "page",
+          "pages",
+          "roi_xyxy",
+          "purpose"
+        ],
+        "properties": {
+          "clip": {
+            "enum": [
+              "source",
+              "candidate"
+            ]
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "roi_xyxy": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    {
+      "name": "submit_review",
+      "description": "Submit all frozen criteria, evidence citations, event retention, positive task change, separate new physical/appearance defects, limitations and a normal stop reason. Validation does not certify physical correctness.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "criteria",
+          "target_event",
+          "positive_task_change",
+          "new_defects",
+          "limitations",
+          "stop_reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "criterion_id",
+                "degree",
+                "source_evidence_ids",
+                "output_evidence_ids",
+                "observation",
+                "claim_scope",
+                "output_interval_s",
+                "remaining_uncertainty"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "criterion_id": {
+                  "type": "string"
+                },
+                "degree": {
+                  "enum": [
+                    "resolved",
+                    "materially_improved",
+                    "no_meaningful_change",
+                    "worse",
+                    "unassessable"
+                  ]
+                },
+                "source_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "output_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "observation": {
+                  "type": "string"
+                },
+                "claim_scope": {
+                  "enum": [
+                    "inspected_phases_only",
+                    "continuous_interval",
+                    "unassessable"
+                  ]
+                },
+                "output_interval_s": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "remaining_uncertainty": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "target_event": {
+            "type": "object",
+            "required": [
+              "status",
+              "evidence_ids",
+              "notes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "preserved",
+                  "removed",
+                  "uncertain"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "positive_task_change": {
+            "type": "object",
+            "required": [
+              "status",
+              "evidence_ids",
+              "notes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "unknown"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "new_defects": {
+            "type": "object",
+            "required": [
+              "physical",
+              "appearance",
+              "evidence_ids",
+              "notes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "physical": {
+                "enum": [
+                  "none_observed",
+                  "minor",
+                  "major",
+                  "critical",
+                  "unchecked"
+                ]
+              },
+              "appearance": {
+                "enum": [
+                  "none_observed",
+                  "minor",
+                  "major",
+                  "critical",
+                  "unchecked"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "limitations": {
+            "type": "string"
+          },
+          "stop_reason": {
+            "enum": [
+              "sufficient_evidence",
+              "unobservable",
+              "budget_exhausted"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "coordinator_validation_requirements": [
+    "start_s < end_s within native PTS support",
+    "page within requested interval",
+    "ROI within native dimensions",
+    "requested pages within remaining budget",
+    "only source and one candidate accessible",
+    "cited evidence actually delivered for this task",
+    "all criterion IDs exactly once",
+    "continuous claims cite all native pages with consistent request and crop scope",
+    "source validity/domain cannot be changed",
+    "event deletion cannot earn repair credit",
+    "model stop_reason is recorded alongside actual runtime stop status"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "protocol_version": "physfix_agentic_v1.0",
+  "status": "specification_pending_runner_acceptance",
+  "date": "2026-12-07",
+  "task_unit": "one_source_one_anonymous_output_one_fresh_context",
+  "reference_access": false,
+  "dynamic_tools": ["observe_clip", "submit_review"],
+  "evidence": {
+    "overview_frames_per_clip": 16,
+    "frames_per_native_page": 16,
+    "initial_native_pages_per_clip": 2,
+    "initial_center": "frozen_primary_issue_interval_midpoint_clamped_per_clip",
+    "native_indices_and_pts_required": true,
+    "delivery_receipts_required": true
+  },
+  "output_review_budget": {
+    "max_native_pages_total": 16,
+    "initial_native_pages_counted": true,
+    "roi_and_repeated_pages_counted": true,
+    "max_pages_per_observation": 2,
+    "max_dynamic_observation_calls": 12,
+    "invalid_observation_calls_counted": true,
+    "max_model_requests": 12,
+    "max_validation_retries": 2,
+    "validation_retries_within_model_request_budget": true,
+    "max_output_tokens_per_model_request": 12000
+  },
+  "source_audit_budget": {
+    "overview_frames": 16,
+    "initial_native_pages": 2,
+    "max_native_pages_total": 8,
+    "max_dynamic_observation_calls": 6,
+    "max_model_requests": 8,
+    "max_output_tokens_per_model_request": 12000
+  },
+  "backends": {
+    "gpt": {"requested_model": "gpt-6.1-sol", "reasoning_effort": "xhigh"},
+    "qwen": {
+      "checkpoint": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "reasoning_effort": "xhigh",
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 20261207,
+      "serving_engine_version": null,
+      "tool_parser": null,
+      "chat_template_sha256": null,
+      "acceptance_status": "pending"
+    }
+  },
+  "degrees": ["resolved", "materially_improved", "no_meaningful_change", "worse", "unassessable"],
+  "full_repair_requires": ["eligible_visible_physics_criterion", "resolved", "frozen_required_scope_satisfied", "required_event_preserved"],
+  "normal_stop_reasons": ["sufficient_evidence", "unobservable", "budget_exhausted"],
+  "technical_failure_is_physical_failure": false,
+  "freeze_before_unmask": true,
+  "human_validation_status": "not_started_by_this_protocol_release"
+}

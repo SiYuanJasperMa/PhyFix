@@ -1,13 +1,17 @@
-# PhysFix Agent Judge v1
+# PhysFix Judge: Agentic Protocol and Single-shot Baseline
 
-Fixed, reproducible review protocol for PhysFix repaired videos. The same prompts, evidence packet, output schema and validator are used for **GPT-6.1-Sol** and **Qwen4-35B-A3B**; only the backend configuration changes.
+The main evaluation design is the [agentic evaluation protocol v1.0](../docs/agentic_evaluation_protocol_v1.md): a fresh reviewer can request native frames/ROI through read-only tools before submitting an evidence-grounded repair profile. **GPT-6.1-Sol** and **Qwen4-35B-A3B** share the protocol, prompt, observation budget and validation rules.
+
+The existing `run_review.py` makes a single model call with a fixed evidence packet (plus optional format correction). It is a **single-shot baseline**, not an implementation of the multi-turn agentic protocol. The agentic runner, schema extensions for frozen required scope, real-backend acceptance and human study are pending. Legacy configs below belong to the baseline and do not establish the v1.0 agentic settings.
+
+Shared specification assets: [English worker prompt](prompts/output_review_agentic_v1.txt), [machine-readable budgets/settings](protocol/agentic_v1.json).
 
 ## Files
 
 | Path | Role |
 |---|---|
 | `prepare_job.py` | build alias-masked media/evidence packet and job manifest |
-| `run_review.py` | run one reviewer backend per alias, merge metadata, validate |
+| `run_review.py` | single-shot baseline per alias, merge metadata, validate |
 | `judge_backends.py` | GPT Responses, Qwen chat/completions, and mock backends |
 | `freeze.py` | hash alias-level decisions before unmasking |
 | `unmask.py` | map aliases to methods and summarize |
@@ -47,7 +51,7 @@ python prepare_job.py \
   --out jobs/C001
 ```
 
-The job directory contains `job.json` (coordinator-only alias map), `media_manifest.json` (worker-visible, no method names), `evidence/`, and `evidence_ledger.jsonl`.
+The job directory contains `job.json`, `media_manifest.json`, `evidence/`, and `evidence_ledger.jsonl`. Both JSON manifests are coordinator-private: media paths can contain method names even when keys are anonymous. Send the reviewer only the safe contract projection, alias labels and delivered evidence.
 
 ## Run GPT-6.1-Sol
 
